@@ -1,21 +1,26 @@
-from src.math_utils import add
+import pytest
+
+from src.math_utils import add, divide
 
 
 def test_add() -> None:
-    """Test the ``add`` function."""
+    """Test the add function."""
     assert add(1, 2) == 3
     assert add(-1, 1) == 0
     assert add(0, 0) == 0
     assert add(-1, -1) == -2
     assert add(1, -1) == 0
-    assert add(1, -1) == 0
 
 
 def test_divide() -> None:
-    """Test the ``divide`` function."""
-    # TODO: replace this placeholder with real assertions
+    """Test the divide function."""
+    assert divide(6, 2) == 3
+    assert divide(-6, 2) == -3
+    assert divide(0, 2) == 0
+    assert divide(1, 2) == 0.5
 
 
 def test_divide_by_zero() -> None:
-    """Test the ``divide`` function with zero denominator."""
-    # TODO: replace this placeholder with real assertions
+    """Test division by zero."""
+    with pytest.raises(ValueError):
+        divide(1, 0)
