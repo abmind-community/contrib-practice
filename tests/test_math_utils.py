@@ -1,21 +1,25 @@
-from src.math_utils import add
+import pytest
+
+from src.math_utils import add, divide
 
 
-def test_add() -> None:
-    """Test the ``add`` function."""
-    assert add(1, 2) == 3
-    assert add(-1, 1) == 0
-    assert add(0, 0) == 0
-    assert add(-1, -1) == -2
-    assert add(1, -1) == 0
-    assert add(1, -1) == 0
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [(1, 2, 3), (-1, 1, 0), (0, 0, 0), (-1, -1, -2), (1, -1, 0)],
+)
+def test_add(a, b, expected):
+    assert add(a, b) == expected
 
 
-def test_divide() -> None:
-    """Test the ``divide`` function."""
-    # TODO: replace this placeholder with real assertions
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [(6, 3, 2), (5, 2, 2.5), (-6, 2, -3), (6, -2, -3), (-6, -2, 3), (0, 2, 0)],
+)
+def test_divide(a, b, expected):
+    assert divide(a, b) == expected
 
 
-def test_divide_by_zero() -> None:
-    """Test the ``divide`` function with zero denominator."""
-    # TODO: replace this placeholder with real assertions
+@pytest.mark.parametrize("numerator", [1, 0, -1])
+def test_divide_by_zero(numerator):
+    with pytest.raises(ValueError, match="Division by zero"):
+        divide(numerator, 0)
