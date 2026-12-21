@@ -8,7 +8,7 @@ The Mesa team asks contributors to follow a specific process: create a ticket, f
 
 If you prefer a visual overview first, you can also read the slides before diving into the tasks:
 
-> [📄 **Contribution Workflow (slides)**](https://github.com/abmind-community/course-2025/blob/main/lecture_02/part_1_contribution_workflow.pdf)
+> [📄 **Contribution Workflow (slides)**](https://github.com/abmind-community/course-2026/blob/main/lecture_02/Part_1_Contribution_Workflow.pdf)
 
 ## Getting started
 
